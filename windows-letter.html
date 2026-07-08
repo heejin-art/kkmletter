@@ -23,6 +23,23 @@
     -webkit-tap-highlight-color:transparent;
   }
 
+  /* ===== 모바일 전용 개선 (데스크톱은 그대로) ===== */
+  @media (max-width:640px){
+    html,body{height:auto;}
+    body{
+      /* 세로 중앙정렬 대신 위에서부터: 내용이 길어도 위가 안 잘리고 스크롤됨 */
+      display:block;
+      min-height:100vh;
+      padding:14px 12px calc(44px + env(safe-area-inset-bottom, 0px));
+      overflow-x:hidden;              /* 가로 잘림/삐져나옴 방지 */
+    }
+    .window{
+      max-width:100%;                 /* 화면 폭에 꽉 맞춤 */
+      margin:0 auto;
+    }
+    .meta{white-space:normal;word-break:break-all;}  /* 긴 경로가 옆으로 안 삐져나오게 줄바꿈 */
+  }
+
   /* 데스크톱 아이콘 (장식) */
   .desk-icons{position:fixed;top:16px;left:16px;display:flex;flex-direction:column;gap:18px;
     z-index:0;opacity:.9;}
