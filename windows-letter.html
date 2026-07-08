@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>♥ heart.exe - 심각한 오류</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{
+    --gray:#c0c0c0; --navy:#000080; --blue:#1084d0;
+    --face:#dfdfdf; --shadow:#808080; --dark:#000;
+  }
+  html,body{height:100%;}
+  body{
+    font-family:'Tahoma','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
+    /* 클래식 윈도우 바탕화면 느낌 */
+    background:
+      radial-gradient(circle at 50% 40%, #2a8c8c 0%, #067676 45%, #044f4f 100%);
+    min-height:100vh;
+    display:flex;align-items:center;justify-content:center;
+    padding:clamp(12px,4vw,40px);
+    color:#000;
+    -webkit-tap-highlight-color:transparent;
+  }
+
+  /* 데스크톱 아이콘 (장식) */
+  .desk-icons{position:fixed;top:16px;left:16px;display:flex;flex-direction:column;gap:18px;
+    z-index:0;opacity:.9;}
+  .desk-icon{width:64px;text-align:center;color:#fff;font-size:11px;text-shadow:1px 1px 2px #0008;cursor:default;}
+  .desk-icon .g{font-size:30px;display:block;margin-bottom:2px;}
+  @media (max-width:640px){.desk-icons{display:none;}}
+
+  /* 창 공통 */
+  .window{
+    background:var(--gray);
+    border:2px solid #fff;border-right-color:#000;border-bottom-color:#000;
+    box-shadow:inset -1px -1px 0 var(--shadow), inset 1px 1px 0 var(--face),
+      6px 6px 0 #0004, 0 20px 50px #0006;
+    width:100%;max-width:520px;position:relative;z-index:1;
+    animation:appear .25s ease;
+  }
+  @keyframes appear{from{opacity:0;transform:scale(.94) translateY(10px);}to{opacity:1;transform:none;}}
+
+  .titlebar{
+    background:linear-gradient(90deg,var(--navy),var(--blue));
+    color:#fff;font-weight:700;font-size:clamp(12px,3.4vw,14px);
+    padding:4px 5px 4px 8px;display:flex;align-items:center;gap:8px;
+    user-select:none;
+  }
+  .titlebar .tt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .titlebar .tt .heart{color:#ff6a8a;}
+  .tb-btns{display:flex;gap:2px;flex:none;}
+  .tb-btns span{width:20px;height:18px;background:var(--gray);color:#000;
+    border:1px solid #fff;border-right-color:#000;border-bottom-color:#000;
+    display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;
+    box-shadow:inset -1px -1px 0 var(--shadow);cursor:pointer;}
+
+  .winbody{padding:clamp(16px,4vw,24px) clamp(16px,4vw,22px);}
+  .msgrow{display:flex;gap:clamp(12px,3vw,18px);align-items:flex-start;}
+  .icon{
+    width:clamp(40px,11vw,52px);height:clamp(40px,11vw,52px);flex:none;
+    background:radial-gradient(circle at 35% 30%,#ff8aa0,#e8462c);
+    border-radius:50%;color:#fff;font-weight:900;
+    display:flex;align-items:center;justify-content:center;
+    font-size:clamp(26px,7vw,36px);box-shadow:2px 2px 0 #0003;
+  }
+  .msgtext{flex:1;min-width:0;}
+  .errtitle{
+    font-size:clamp(14px,4vw,17px);font-weight:800;color:#a00000;line-height:1.4;margin-bottom:10px;
+  }
+  .meta{font-size:clamp(11px,3vw,13px);color:#333;line-height:1.9;
+    background:#fff;border:1px solid var(--shadow);border-top-color:#000;border-left-color:#000;
+    padding:8px 10px;margin-bottom:14px;font-family:'Consolas','D2Coding',monospace;
+    overflow-x:auto;}
+  .meta b{color:#a00;}
+
+  /* 편지 본문 영역 */
+  .letter{
+    font-size:clamp(13px,3.6vw,15px);line-height:1.95;white-space:pre-wrap;
+    background:#fff;border:1px solid var(--shadow);border-top-color:#000;border-left-color:#000;
+    padding:clamp(12px,3.5vw,16px);min-height:120px;word-break:break-word;
+  }
+  .letter:focus{outline:2px solid #1084d0;outline-offset:-2px;}
+  .letter:empty:before{content:attr(data-ph);color:#999;}
+
+  .progresswrap{margin:16px 0 4px;font-size:12px;color:#333;}
+  .progress{height:20px;background:#fff;border:1px solid var(--shadow);border-top-color:#000;border-left-color:#000;
+    margin-top:5px;padding:2px;display:flex;gap:2px;overflow:hidden;}
+  .progress i{flex:none;width:12px;background:var(--navy);height:100%;}
+
+  .btnrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
+    padding:clamp(16px,4vw,22px) 0 clamp(6px,2vw,10px);}
+  .wbtn{
+    font-family:inherit;font-size:clamp(12px,3.4vw,14px);font-weight:700;
+    padding:7px clamp(14px,4vw,22px);background:var(--gray);cursor:pointer;min-width:88px;
+    border:2px solid #fff;border-right-color:#000;border-bottom-color:#000;
+    box-shadow:inset -1px -1px 0 var(--shadow);
+  }
+  .wbtn:active{border-color:#000;border-right-color:#fff;border-bottom-color:#fff;
+    box-shadow:inset 1px 1px 0 var(--shadow);}
+  .wbtn.default{outline:1px dotted #000;outline-offset:-5px;}
+
+  /* 하단 작업표시줄 */
+  .taskbar{position:fixed;left:0;right:0;bottom:0;height:34px;z-index:5;
+    background:var(--gray);border-top:2px solid #fff;
+    display:flex;align-items:center;padding:0 6px;gap:8px;
+    box-shadow:0 -2px 6px #0003;}
+  .start{display:flex;align-items:center;gap:6px;font-weight:800;font-size:13px;
+    padding:3px 12px 3px 8px;background:var(--gray);cursor:pointer;
+    border:2px solid #fff;border-right-color:#000;border-bottom-color:#000;
+    box-shadow:inset -1px -1px 0 var(--shadow);}
+  .start .flag{font-size:15px;}
+  .tb-task{font-size:12px;padding:3px 10px;background:#d8d8d8;flex:1;max-width:220px;
+    border:2px solid #000;border-right-color:#fff;border-bottom-color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .clock{margin-left:auto;font-size:12px;padding:4px 12px;
+    border:1px solid var(--shadow);border-right-color:#fff;border-bottom-color:#fff;background:#d8d8d8;}
+  body{padding-bottom:60px;}
+
+  /* 토스트 */
+  .toast{position:fixed;left:50%;bottom:48px;transform:translateX(-50%) translateY(20px);
+    background:#000c;color:#fff;padding:10px 18px;border-radius:6px;font-size:13px;
+    opacity:0;pointer-events:none;transition:.3s;z-index:20;}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+  <!-- 데스크톱 장식 아이콘 -->
+  <div class="desk-icons">
+    <div class="desk-icon"><span class="g">🖥️</span>내 컴퓨터</div>
+    <div class="desk-icon"><span class="g">🗑️</span>휴지통</div>
+    <div class="desk-icon"><span class="g">💌</span>heart.exe</div>
+  </div>
+
+  <!-- 에러창 -->
+  <div class="window" id="win">
+    <div class="titlebar">
+      <div class="tt"><span class="heart">♥</span> <span contenteditable data-ph="heart.exe">heart.exe</span> - 심각한 오류</div>
+      <div class="tb-btns"><span>_</span><span>□</span><span onclick="shake()">✕</span></div>
+    </div>
+
+    <div class="winbody">
+      <div class="msgrow">
+        <div class="icon">!</div>
+        <div class="msgtext">
+          <div class="errtitle" contenteditable data-ph="에러 제목을 적어주세요">
+세상에서 제일 멋진 경모쌤에게</div>
+          <div class="meta">
+&gt; 받는 사람: <b><span contenteditable data-ph="받는 사람">강경모 선생님</span></b><br>
+&gt; 오류 코드: <b><span contenteditable data-ph="0xTHANKS0708">0xTHANKS0708</span></b><br>
+&gt; 발생 위치: <span contenteditable data-ph="C:\희진\감사함.dll">C:\희진\PowerShell\감사함.ps1</span><br>
+&gt; 상태: 복구 불가 (수료해도 유지됨 · 연락 자주함)
+          </div>
+
+          <!-- ▼ 편지 내용이 들어갈 자리 -->
+          <div class="letter" id="letter" contenteditable
+               data-ph="여기에 편지 내용이 들어갑니다. (직접 입력하거나, 내용을 주시면 채워드릴게요)">경모쌤~~~
+근 5개월간 너무 감사했어요 ....
+많이 배우고 즐겁게 배우다 갑니다 ㅎㅎ
+쌤 덕에 많이 웃으며 학원 열심히 다니고 취뽀했어요
+특히 파워쉘 최고....
+긍정긍정 기운이 넘치시는 경모쌤!!!!
+늘 많이 알려주려고 하셔서 많이 습득하고 많이 배우고 갑니다ㅎㅎ
+앞으로도 연락 자주할게용
+흐흐흐
+선생님 감사하고 고맙습니다!!!!
+사랑해요 !!!!!!
+내일또 이 편지 업데이트될지도몰라요
+
+2026-07-08  희진 올림</div>
+
+          <div class="progresswrap">
+            마음 전송 중... <span id="pct">99</span>% (거의 다 왔어요)
+            <div class="progress" id="bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="btnrow">
+        <button class="wbtn default" onclick="accept()">❤ 수락</button>
+        <button class="wbtn" onclick="later()">나중에</button>
+        <button class="wbtn" onclick="ignore()">무시(불가)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 작업표시줄 -->
+  <div class="taskbar">
+    <div class="start"><span class="flag">🪟</span>시작</div>
+    <div class="tb-task">♥ heart.exe - 심각한 오류</div>
+    <div class="clock" id="clock">💌</div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+  // 진행바 채우기 (장식)
+  const bar=document.getElementById('bar');
+  for(let i=0;i<24;i++){const b=document.createElement('i');bar.appendChild(b);}
+
+  // 자동 저장/복원
+  document.querySelectorAll('[contenteditable]').forEach((el,i)=>{
+    const key='winletter_'+i;
+    const s=localStorage.getItem(key);
+    if(s!==null) el.innerHTML=s;
+    el.addEventListener('input',()=>localStorage.setItem(key,el.innerHTML));
+  });
+
+  function toast(msg){
+    const t=document.getElementById('toast');
+    t.textContent=msg;t.classList.add('show');
+    clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2200);
+  }
+  function accept(){toast('❤ 수락되었습니다. 이 마음은 삭제할 수 없습니다.');}
+  function later(){toast('⏰ 30초 뒤 다시 알림... 은 농담이고, 언제든 괜찮아요.');}
+  function ignore(){toast('⚠ 무시할 수 없는 오류입니다. (기능 아님)');}
+
+  // ✕ 누르면 창이 흔들림 (닫을 수 없음)
+  function shake(){
+    const w=document.getElementById('win');
+    w.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},
+      {transform:'translateX(8px)'},{transform:'translateX(-6px)'},
+      {transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:400});
+    toast('❌ 이 창은 닫을 수 없습니다.');
+  }
+</script>
+</body>
+</html>
